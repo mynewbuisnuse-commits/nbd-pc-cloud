@@ -1,0 +1,25 @@
+# Render Blueprint — free web service for the NBD cloud PC companion.
+# Import this repo in Render (New > Blueprint) or create a Web Service manually
+# with: runtime Docker, Dockerfile ./Dockerfile, plan Free, health check /health.
+# Set NBD_PC_SECRET (sync: false = you provide it in the dashboard).
+services:
+  - type: web
+    name: nbd-pc-cloud
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NBD_API_URL
+        value: https://nabd-api.mynewbuisnuse.workers.dev
+      - key: NBD_PC_SECRET
+        sync: false
+      - key: NBD_NODE_NAME
+        value: NBD Cloud Companion
+      - key: NBD_NODE_ID
+        value: cloud-render-1
+      - key: NBD_POLL_SECONDS
+        value: "5"
+      - key: NBD_JOB_TIMEOUT_SECONDS
+        value: "120"

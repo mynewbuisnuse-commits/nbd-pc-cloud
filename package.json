@@ -1,0 +1,15 @@
+{
+  "name": "nbd-pc-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Always-on cloud companion for NBD PC jobs (portable Node + Python).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node src/index.js --check",
+    "test": "node --test"
+  }
+}

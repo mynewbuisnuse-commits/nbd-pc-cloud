@@ -1,0 +1,26 @@
+# Fly.io config (optional alternative to Render).
+# Free plan: $5 usage/month after adding a card; a 512MB machine is ~$3.69/mo.
+# Set the secret with: fly secrets set NBD_PC_SECRET=... --app nbd-pc-cloud
+app = "nbd-pc-cloud"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NBD_API_URL = "https://nabd-api.mynewbuisnuse.workers.dev"
+  NBD_NODE_NAME = "NBD Cloud Companion"
+  NBD_NODE_ID = "cloud-fly-1"
+  NBD_POLL_SECONDS = "5"
+  NBD_JOB_TIMEOUT_SECONDS = "120"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = false
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
